@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script src="https://kit.fontawesome.com/d8e0909661.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+
+      background: linear-gradient(to right, #3e3e3e, #003949);
+      color: white;
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    .theme-switcher {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .theme-switcher div {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid white;
+    }
+
+    .input-section {
+      display: flex;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    input[type="text"] {
+      padding: 10px 20px;
+      width: 300px;
+      border: none;
+      outline: none;
+      background-color: #1f1e1e;
+      color: white;
+    }
+
+    button {
+      background-color: #fc0000;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .time {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: white;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      background-color: black;
+      padding: 10px 15px;
+      margin: 5px 0;
+      border-radius: 25px;
+      gap: 10px;
+
+    }
+
+    .task-text {
+      color: white;
+    }
+
+    .task button {
+      background: #f0eaea;
+      border-radius: 50%;
+      padding: 5px 10px;
+      height: 35px;
+      width: 35px;
+    }
+    .task.opacity{
+      opacity: 0.5;
+      color: rgba(247, 226, 223, 0.7);
+    }
+    .task-text.done{
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+
+<body> 
+  <div class="top-corner">
+    <div class="theme-switcher">
+      <div style="background-color: #2e2e2e;"></div>
+      <div style="background-color: #e3f2fd;"></div>
+      <div style="background-color: #0d0d0d;"></div>
+    </div>
+  </div>
+  <div class="input-section-div">
+    <div class="input-section">
+      <input type="text" placeholder="" class="input" >
+      <button class="button">I Got This!</button>
+    </div>
+  </div>
+  <div class="time">6/28/2025, 12:14:03 PM</div>
+  <div class="taskdiv">                                
+   
+    
+  </div>
+  <script>
+      function getinput() {
+      let input = document.querySelector('.input')
+      let button = document.querySelector('.button')
+
+      button.addEventListener('click', () => {
+        let userTask = input.value;
+        addtask(userTask)
+        input.value=''
+      })
+
+
+
+    }
+    getinput()
+    function addtask(task) {
+      let innerMain = document.querySelector('.taskdiv')
+      innerMain.innerHTML +=` <div class="task ">
+      <div class="task-text ">${task}</div>
+      <button><i class="fa-solid fa-check checked" style="color: #000000;"></i></button>
+      <button><i class="fa-solid fa-trash delete" style="color: #000000;"></i></button>
+    </div>`                                                                                                                                                                                                     
+    deletetask()
+    checkTask()
+    }
+    function deletetask() {
+      let deleticon=document.querySelectorAll('.delete')
+      deleticon.forEach((icon)=>{
+      icon.addEventListener('click',()=>{
+        let parent=icon.parentNode
+        let grandparent=parent.parentNode
+        grandparent.remove()            
+      })
+      })
+
+    }
+    function checkTask() {
+      let checkedicon = document.querySelectorAll(".checked")
+      checkedicon.forEach((icon)=>{
+        icon.addEventListener('click',()=>{
+          let parent=icon.parentNode
+          let grandparent=parent.parentNode
+          grandparent.classList.toggle('opacity')
+          grandparent.querySelector('.task-text').classList.toggle('done')
+        })
+      })
+    }
+    
+  </script>
+</body>
+
+</html>
